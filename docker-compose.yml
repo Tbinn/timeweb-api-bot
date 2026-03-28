@@ -1,0 +1,13 @@
+version: '3.9'
+
+services:
+  timeweb-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: timeweb-telegram-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    stdin_open: true
+    tty: true
